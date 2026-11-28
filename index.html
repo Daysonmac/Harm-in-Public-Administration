@@ -1,96 +1,247 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    body {background-color: #f1f4f6}
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px Georgia; color: #0e1318; -webkit-text-stroke: #0e1318}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.8px '.SF NS'; color: #125c5b; -webkit-text-stroke: #125c5b}
-    p.p4 {margin: 0.0px 0.0px 12.0px 0.0px; font: 14.4px 'Helvetica Neue'; color: #3a4550; -webkit-text-stroke: #3a4550}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; color: #ffffff; -webkit-text-stroke: #ffffff}
-    p.p7 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.8px 'Helvetica Neue'; color: #0e1318; -webkit-text-stroke: #0e1318}
-    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.8px 'Helvetica Neue'; color: #0e1318; -webkit-text-stroke: #0e1318}
-    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.8px '.SF NS'; color: #0e1318; -webkit-text-stroke: #0e1318}
-    p.p10 {margin: 0.0px 0.0px 4.8px 0.0px; font: 10.6px 'Helvetica Neue'; color: #3a4550; -webkit-text-stroke: #3a4550}
-    p.p11 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Helvetica Neue'; -webkit-text-stroke: #000000; min-height: 13.0px}
-    p.p12 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.6px 'Helvetica Neue'; color: #3a4550; -webkit-text-stroke: #3a4550; background-color: #ffffff}
-    p.p13 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.8px Times; color: #000000; color: rgba(0, 0, 0, 0.85); -webkit-text-stroke: rgba(0, 0, 0, 0.85); background-color: #ffffff}
-    p.p14 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.8px Times; color: #000000; color: rgba(0, 0, 0, 0.85); -webkit-text-stroke: rgba(0, 0, 0, 0.85); min-height: 16.0px}
-    p.p15 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.6px 'Helvetica Neue'; color: #3a4550; -webkit-text-stroke: #3a4550}
-    p.p16 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: right; font: 10.2px 'Helvetica Neue'; color: #3a4550; -webkit-text-stroke: #3a4550}
-    p.p17 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Helvetica Neue'; color: #0e1318; -webkit-text-stroke: #0e1318}
-    p.p18 {margin: 0.0px 0.0px 12.0px 0.0px; font: 10.8px 'Helvetica Neue'; color: #3a4550; -webkit-text-stroke: #3a4550}
-    p.p19 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.8px '.SF NS'; color: #0e1318; -webkit-text-stroke: #0e1318; min-height: 15.0px}
-    p.p20 {margin: 0.0px 0.0px 12.0px 0.0px; font: 11.4px 'Helvetica Neue'; color: #3a4550; -webkit-text-stroke: #3a4550}
-    li.li8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.8px 'Helvetica Neue'; color: #0e1318; -webkit-text-stroke: #0e1318}
-    span.s1 {font-kerning: none}
-    span.s2 {font-kerning: none; background-color: #125c5b}
-    span.s3 {-webkit-text-stroke: 0px #000000}
-    span.s4 {font-kerning: none; background-color: #ffffff}
-    ul.ul1 {list-style-type: disc}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Harm Record</title>
+<meta name="description" content="An anonymous record of what happens when public services fail the people they serve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101820;--muted:#4A5763;--paper:#F4F6F8;--card:#FFFFFF;--rule:#CBD3DA;--teal:#0E6E6E;--mark:#E3A72F;--err:#A3261B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 "Public Sans",system-ui,sans-serif}
+h1,h2{font-family:"Newsreader",Georgia,serif;line-height:1.15;margin:0 0 .75rem}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);max-width:18ch}
+h2{font-size:1.8rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1rem;padding-bottom:1rem}
+.brand{font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+nav a{margin-left:1.25rem;font-weight:600;text-decoration:none}
+section{padding:3.5rem 0;border-bottom:1px solid var(--rule)}
+.hero{padding:4rem 0 3.5rem}
+.hero p{font-size:1.2rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;padding:.8rem 1.4rem;font:600 1rem "Public Sans",sans-serif;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.themes{list-style:none;margin:1.5rem 0 0;padding:0;max-width:640px}
+.themes li{display:grid;grid-template-columns:11.5rem 1fr;gap:1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule)}
+.bar{height:.9rem;background:#E3E8EC;border-radius:2px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--teal)}
+.num{font-weight:600;margin-left:.5rem}
+.hidden-note{font-size:.9rem;color:var(--muted)}
+.points{display:grid;gap:1.25rem;margin-top:1.5rem;max-width:62ch}
+.points div{border-left:4px solid var(--mark);padding-left:1rem}
+.points strong{display:block}
+form{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1.5rem;max-width:680px}
+fieldset{border:0;padding:0;margin:0}
+legend,label.l{font-weight:600;display:block;margin:1.25rem 0 .35rem}
+legend{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.field-help{display:block;font-size:.88rem;font-weight:400;color:var(--muted);margin:.2rem 0 .4rem}
+.consent{display:flex;align-items:flex-start;gap:.65rem;margin:1.25rem 0;font-size:.92rem}
+.consent input{margin-top:.35rem;flex:none}
+textarea::placeholder{color:#697581;opacity:1}
+textarea:focus,select:focus{outline:3px solid var(--mark);outline-offset:1px}
+.chips label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--rule);border-radius:999px;padding:.35rem .9rem;cursor:pointer}
+textarea,select{width:100%;padding:.6rem;font:inherit;border:1px solid #8A97A3;border-radius:4px;background:#fff}
+.count{font-size:.85rem;color:var(--muted);text-align:right}
+#msg{margin-top:1rem;font-weight:600;min-height:1.6rem}
+#msg.ok{color:var(--teal)}#msg.bad{color:var(--err)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media(max-width:560px){.themes li{grid-template-columns:1fr;gap:.25rem}nav a{margin-left:.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1"><b>Public Harm Record</b></span></p>
-<p class="p2"><span class="s1">What people reportShare your story</span></p>
-<h1 style="margin: 0.0px 0.0px 9.0px 0.0px; font: 40.8px Georgia; color: #0e1318; -webkit-text-stroke: #0e1318"><span class="s1"><b>When a public service fails you, it should leave a record.</b></span></h1>
-<p class="p4"><span class="s1">Benefits offices, hospitals, schools, housing agencies, courts. This site collects anonymous accounts of what went wrong, so patterns that are easy to dismiss one story at a time become visible together.</span></p>
-<p class="p5"><span class="s2"><b>Share your experience</b><b></b></span></p>
-<h2 style="margin: 0.0px 0.0px 9.0px 0.0px; font: 21.6px Georgia; color: #0e1318; -webkit-text-stroke: #0e1318"><span class="s1"><b>What people are reporting</b></span></h2>
-<p class="p7"><span class="s1">Each story can touch several topics. A topic's total appears only once at least 5 stories mention it, so no single story can be picked out.</span></p>
-<ul class="ul1">
-  <li class="li8"><span class="s3"></span><span class="s1">Loading…</span></li>
-</ul>
-<h2 style="margin: 0.0px 0.0px 9.0px 0.0px; font: 21.6px Georgia; color: #0e1318; -webkit-text-stroke: #0e1318"><span class="s1"><b>How your story is handled</b></span></h2>
-<p class="p8"><span class="s1"><b>No account, no name.</b></span></p>
-<p class="p8"><span class="s1">The form asks for no name, email, or contact details. Please leave them out of your story too.</span></p>
-<p class="p8"><span class="s1"><b>Stories are not shown publicly.</b></span></p>
-<p class="p8"><span class="s1">The public site shows only topic totals. Individual stories can't be read by visitors.</span></p>
-<p class="p8"><span class="s1"><b>You choose what to share.</b></span></p>
-<p class="p8"><span class="s1">Only the topic and your account of what happened are required. Everything else is optional.</span></p>
-<h2 style="margin: 0.0px 0.0px 9.0px 0.0px; font: 21.6px Georgia; color: #0e1318; -webkit-text-stroke: #0e1318"><span class="s1"><b>Share your experience</b></span></h2>
-<p class="p7"><span class="s1">Take as long as you need. You can stop at any point by closing the page, and nothing is saved until you press the button.</span></p>
-<p class="p9"><span class="s4">What kind of harm did you experience?</span></p>
-<p class="p10"><span class="s4">Choose at least one topic.</span></p>
-<p class="p11"><span class="s1"></span><br></p>
-<p class="p8"><span class="s4">Couldn’t access a service</span></p>
-<p class="p11"><span class="s1"></span><br></p>
-<p class="p8"><span class="s4">Unfair or disrespectful treatment</span></p>
-<p class="p11"><span class="s1"></span><br></p>
-<p class="p8"><span class="s4">Confusing or harmful process</span></p>
-<p class="p11"><span class="s1"></span><br></p>
-<p class="p8"><span class="s4">Financial or benefits impact</span></p>
-<p class="p11"><span class="s1"></span><br></p>
-<p class="p8"><span class="s4">Safety, health, or wellbeing</span></p>
-<p class="p11"><span class="s1"></span><br></p>
-<p class="p8"><span class="s4">Something else</span></p>
-<p class="p9"><span class="s4">What type of public service was involved?</span></p>
-<p class="p12"><span class="s1">Optional</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Choose a broad area (optional)</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Benefits or social support</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Healthcare or public health</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Education</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Housing</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Immigration or border services</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Police, courts, or corrections</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Local government</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Other public service</span></p>
-<p class="p13"><span class="s1"><span class="Apple-converted-space">      </span>Prefer not to say</span></p>
-<p class="p14"><span class="s4"><span class="Apple-converted-space">    </span></span></p>
-<p class="p9"><span class="s4">What happened, and how did it affect you?</span></p>
-<p class="p15"><span class="s4">Required · 20–3,000 characters</span></p>
-<p class="p16"><span class="s4">0 / 3000</span></p>
-<p class="p9"><span class="s4">What do you wish had been different?</span></p>
-<p class="p15"><span class="s4">Optional · up to 1,500 characters</span></p>
-<p class="p11"><span class="s1"></span><br></p>
-<p class="p17"><span class="s4">I understand this is a community archive, not an official complaint channel. I agree to share this account anonymously to help identify common themes. I have not included information that identifies me or another person.</span></p>
-<p class="p18"><span class="s4">Your story is stored privately and is never displayed publicly. Please leave out names and details that could identify you or someone else.</span></p>
-<p class="p5"><span class="s2"><b>Submit anonymously</b><b></b></span></p>
-<p class="p19"><span class="s1"></span><br></p>
-<p class="p20"><span class="s1">This site isn't monitored in real time. If you are in danger, call 911 or your local emergency number.</span></p>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Public Harm Record</a>
+  <nav><a href="#themes">What people report</a><a href="#share">Share your story</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>When a public service fails you, it should leave a record.</h1>
+  <p>Benefits offices, hospitals, schools, housing agencies, courts. This site collects anonymous accounts of what went wrong, so patterns that are easy to dismiss one story at a time become visible together.</p>
+  <a class="btn" href="#share">Share your experience</a>
+</div></section>
+
+<section id="themes"><div class="wrap">
+  <h2>What people are reporting</h2>
+  <p>Each story can touch several topics. A topic's total appears only once at least 5 stories mention it, so no single story can be picked out.</p>
+  <ul class="themes" id="themeList"><li>Loading&hellip;</li></ul>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How your story is handled</h2>
+  <div class="points">
+    <div><strong>No account, no name.</strong>The form asks for no name, email, or contact details. Please leave them out of your story too.</div>
+    <div><strong>Stories are not shown publicly.</strong>The public site shows only topic totals. Individual stories can't be read by visitors.</div>
+    <div><strong>You choose what to share.</strong>Only the topic and your account of what happened are required. Everything else is optional.</div>
+  </div>
+</div></section>
+
+<section id="share"><div class="wrap">
+  <h2>Share your experience</h2>
+  <p>Take as long as you need. You can stop at any point by closing the page, and nothing is saved until you press the button.</p>
+  <form id="form" novalidate>
+    <fieldset aria-describedby="topic-help">
+      <legend>What kind of harm did you experience?</legend>
+      <p id="topic-help" class="field-help">Choose at least one topic.</p>
+      <div class="chips">
+        <label><input type="checkbox" name="topic" value="access"> Couldn’t access a service</label>
+        <label><input type="checkbox" name="topic" value="treatment"> Unfair or disrespectful treatment</label>
+        <label><input type="checkbox" name="topic" value="process"> Confusing or harmful process</label>
+        <label><input type="checkbox" name="topic" value="financial"> Financial or benefits impact</label>
+        <label><input type="checkbox" name="topic" value="safety"> Safety, health, or wellbeing</label>
+        <label><input type="checkbox" name="topic" value="other"> Something else</label>
+      </div>
+    </fieldset>
+
+    <label class="l" for="area">What type of public service was involved? <span class="field-help">Optional</span></label>
+    <select id="area" name="service_area">
+      <option value="">Choose a broad area (optional)</option>
+      <option>Benefits or social support</option>
+      <option>Healthcare or public health</option>
+      <option>Education</option>
+      <option>Housing</option>
+      <option>Immigration or border services</option>
+      <option>Police, courts, or corrections</option>
+      <option>Local government</option>
+      <option>Other public service</option>
+      <option>Prefer not to say</option>
+    </select>
+
+    <label class="l" for="narrative">What happened, and how did it affect you? <span class="field-help">Required · 20–3,000 characters</span></label>
+    <textarea id="narrative" name="narrative" rows="6" minlength="20" maxlength="3000" required aria-describedby="n1" placeholder="Share only what feels right. Please don’t include names, contact details, case numbers, or exact addresses."></textarea>
+    <div class="count"><span id="n1">0</span> / 3000</div>
+
+    <label class="l" for="change">What do you wish had been different? <span class="field-help">Optional · up to 1,500 characters</span></label>
+    <textarea id="change" name="desired_change" rows="3" maxlength="1500" placeholder="What would a better response or process have looked like?"></textarea>
+
+    <label class="consent"><input type="checkbox" id="consent" required><span>I understand this is a community archive, not an official complaint channel. I agree to share this account anonymously to help identify common themes. I have not included information that identifies me or another person.</span></label>
+    <p class="hidden-note">Your story is stored privately and is never displayed publicly. Please leave out names and details that could identify you or someone else.</p>
+    <button class="btn" id="send" type="submit">Submit anonymously</button>
+    <div id="msg" role="status" aria-live="polite" tabindex="-1"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>This site isn't monitored in real time. If you are in danger, call 911 or your local emergency number.</p>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = window.supabase?.createClient
+  ? window.supabase.createClient(
+      'https://zaactzharipygkkqbcul.supabase.co',
+      'sb_publishable_ia-xCvQpHwvpd7H_O-QsVw_3BMLWHjZ'
+    )
+  : null;
+
+const LABELS = {
+  access: 'Getting access', treatment: 'How people were treated',
+  process: 'Paperwork or process', financial: 'Money or costs',
+  safety: 'Safety', other: 'Something else'
+};
+
+async function loadThemes() {
+  const list = document.getElementById('themeList');
+  if (!db) { list.textContent = 'Totals are unavailable right now.'; return; }
+  try {
+    const { data, error } = await db.rpc('get_public_theme_counts');
+    if (error || !data) throw error || new Error('No theme totals returned');
+    const max = Math.max(1, ...data.map(row => row.total || 0));
+    list.replaceChildren();
+    data.forEach(row => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = LABELS[row.theme] || row.theme;
+      const right = document.createElement('span');
+      if (row.total == null) {
+        right.className = 'hidden-note';
+        right.textContent = 'Fewer than 5 stories, hidden to protect privacy';
+      } else {
+        const bar = document.createElement('span');
+        bar.className = 'bar';
+        bar.style.display = 'inline-block';
+        bar.style.width = 'min(240px, 60%)';
+        const fill = document.createElement('i');
+        fill.style.width = Math.round(row.total / max * 100) + '%';
+        bar.append(fill);
+        const number = document.createElement('span');
+        number.className = 'num';
+        number.textContent = row.total;
+        right.append(bar, number);
+      }
+      li.append(name, right);
+      list.append(li);
+    });
+  } catch (error) {
+    list.replaceChildren(Object.assign(document.createElement('li'), { textContent: 'Totals are unavailable right now.' }));
+  }
+}
+
+const form = document.getElementById('form');
+const narrative = document.getElementById('narrative');
+const msg = document.getElementById('msg');
+const send = document.getElementById('send');
+
+narrative.addEventListener('input', () => {
+  document.getElementById('n1').textContent = narrative.value.length;
+});
+
+function say(text, kind = '') {
+  msg.textContent = text;
+  msg.className = kind;
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!db) { say('The submission service did not load. Please refresh the page and try again.', 'bad'); return; }
+  const topics = [...form.querySelectorAll('input[name="topic"]:checked')].map(input => input.value);
+  const text = narrative.value.trim();
+  const desiredChange = document.getElementById('change').value.trim();
+
+  if (topics.length < 1) { say('Please choose at least one topic.', 'bad'); form.querySelector('input[name="topic"]').focus(); return; }
+  if (topics.length > 6) { say('Please choose no more than six topics.', 'bad'); return; }
+  if (text.length < 20) { say('Please write at least 20 characters about what happened.', 'bad'); narrative.focus(); return; }
+  if (!document.getElementById('consent').checked) { say('Please review and agree to the anonymous sharing statement.', 'bad'); document.getElementById('consent').focus(); return; }
+
+  send.disabled = true;
+  say('Submitting your story…');
+  try {
+    const { error } = await db.from('experiences').insert({
+      topics,
+      service_area: document.getElementById('area').value || null,
+      narrative: text,
+      desired_change: desiredChange || null
+    });
+    if (error) {
+      say(error.message?.includes('rate_limited')
+        ? 'Many people are submitting right now. Please wait a minute and try again.'
+        : 'Your story was not saved. Please check your connection and try again.', 'bad');
+      return;
+    }
+    form.reset();
+    document.getElementById('n1').textContent = '0';
+    say('Thank you. Your story was saved anonymously.', 'ok');
+    await loadThemes();
+  } catch (error) {
+    say('We couldn’t reach the server, so your story was not saved. Please check your connection and try again.', 'bad');
+  } finally {
+    send.disabled = false;
+  }
+});
+
+loadThemes();
+</script>
 </body>
 </html>
