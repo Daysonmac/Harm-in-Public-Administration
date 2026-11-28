@@ -47,12 +47,16 @@
       });
       if (!response.ok) throw new Error('Unable to load public themes');
       const counts = await response.json();
-      const byKey = new Map(counts.map(item => [item.theme, Number(item.total)]));
-      grid.innerHTML = categories.map(category => `
-        <article class="pattern-card">
-          <div class="pattern-top"><span class="pattern-icon" aria-hidden="true">${category.icon}</span><span class="pattern-count">${byKey.get(category.key) || 0}</span></div>
-          <h3>${category.label}</h3>
-        </article>`).join('');
+      const byKey = new Map(counts.map(item => [item.theme, item.total]));
+grid.innerHTML = categories.map(category => {
+  const total = byKey.get(category.key);
+  const shown = (total === null || total === undefined) ? '&lt;5' : total;
+  return `
+    <article class="pattern-card">
+      <div class="pattern-top"><span class="pattern-icon" aria-hidden="true">${category.icon}</span><span class="pattern-count">${shown}</span></div>
+      <h3>${category.label}</h3>
+    </article>`;
+}).join('');
     } catch (error) {
       grid.innerHTML = '<div class="loading-card">Shared themes are temporarily unavailable. Please check back soon.</div>';
       console.error(error);
