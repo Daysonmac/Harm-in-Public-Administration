@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="A community-led place to document harmful experiences with government and public administration, and understand the patterns we share.">
+  <title>Public Record — Share what happened</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Public Record home"><span class="mark" aria-hidden="true">PR</span> Public Record</a>
+    <nav aria-label="Main navigation"><a href="#why">Why this exists</a><a href="#patterns">What we're hearing</a><a class="nav-cta" href="#share">Share your experience <span aria-hidden="true">↗</span></a></nav>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A community archive for public services</p>
+        <h1>When public systems<br>cause <em>private harm.</em></h1>
+        <p class="hero-text">A place to put your experience into words, on your terms. By sharing what happened, you can help make the patterns visible—and remind someone else they’re not alone.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#share">Tell your story <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#patterns">Explore shared patterns <span aria-hidden="true">↘</span></a></div>
+        <div class="privacy-note"><span class="lock-icon" aria-hidden="true">◈</span><span><strong>Your story belongs to you.</strong> Share anonymously. We never publish individual accounts.</span></div>
+      </div>
+      <aside class="hero-art" aria-label="Illustration of a community archive">
+        <div class="art-paper paper-back"></div><div class="art-paper paper-mid"></div>
+        <div class="art-paper paper-front"><span class="paper-kicker">A record of what matters</span><span class="paper-rule"></span><span class="paper-line long"></span><span class="paper-line"></span><span class="paper-line short"></span><span class="paper-stamp">YOUR<br>VOICE<br>COUNTS</span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="spark spark-one">✳</span><span class="spark spark-two">✳</span>
+        <div class="art-caption"><span class="caption-number">01</span><span>Make the invisible<br>easier to see.</span></div>
+      </aside>
+    </section>
+
+    <section class="mission" id="why"><div class="wrap mission-inner"><p class="eyebrow">Why Public Record</p><div class="mission-grid"><h2>One experience can feel isolating.<br><em>A pattern is harder to ignore.</em></h2><div class="mission-body"><p>Public services shape our lives in deeply personal ways. When something goes wrong, people often carry the impact alone—and the larger story can stay hidden.</p><p>This independent community archive brings experiences together. It isn’t a complaint line, legal service, or government agency. It’s a first step toward being heard and seeing what we have in common.</p><a class="text-link" href="#share">Add your experience <span aria-hidden="true">→</span></a></div></div></div></section>
+
+    <section class="patterns wrap" id="patterns"><div class="section-heading"><div><p class="eyebrow">The bigger picture</p><h2>What we're hearing</h2></div><p class="section-intro">Experiences are grouped by topic so we can see common themes. Individual stories stay private.</p></div><div id="pattern-grid" class="pattern-grid" aria-live="polite"><div class="loading-card">Loading community themes…</div></div><p id="patterns-status" class="small-note">Counts show the number of people who chose each topic.</p></section>
+
+    <section class="share-section" id="share"><div class="wrap share-grid"><div class="share-intro"><p class="eyebrow eyebrow-light">Your experience matters</p><h2>Start wherever<br>you are.</h2><p>You can share as much or as little as you want. Please leave out names and details that could identify you or someone else.</p><div class="steps"><div><span>1</span><p>Choose the themes that fit.</p></div><div><span>2</span><p>Tell us what happened, in your own words.</p></div><div><span>3</span><p>Your response helps make shared patterns visible.</p></div></div></div>
+      <form id="experience-form" class="form-card">
+        <div class="form-heading"><span class="form-step">YOUR ACCOUNT</span><span class="form-optional">Anonymous · about 3 minutes</span></div>
+        <label for="topics">What kind of harm did you experience? <span class="required">Select at least one</span></label>
+        <div class="topic-options">
+          <label class="topic-option"><input type="checkbox" name="topics" value="access"><span>Couldn’t access a service</span></label>
+          <label class="topic-option"><input type="checkbox" name="topics" value="treatment"><span>Unfair or disrespectful treatment</span></label>
+          <label class="topic-option"><input type="checkbox" name="topics" value="process"><span>Confusing or harmful process</span></label>
+          <label class="topic-option"><input type="checkbox" name="topics" value="financial"><span>Financial or benefits impact</span></label>
+          <label class="topic-option"><input type="checkbox" name="topics" value="safety"><span>Safety, health, or wellbeing</span></label>
+          <label class="topic-option"><input type="checkbox" name="topics" value="other"><span>Something else</span></label>
+        </div>
+        <label for="agency">What type of public service was involved? <span class="form-optional">Optional</span></label>
+        <select id="agency" name="agency"><option value="">Choose a broad area (optional)</option><option>Benefits or social support</option><option>Healthcare or public health</option><option>Education</option><option>Housing</option><option>Immigration or border services</option><option>Police, courts, or corrections</option><option>Local government</option><option>Other public service</option><option>Prefer not to say</option></select>
+        <label for="story">What happened, and how did it affect you? <span class="required">Required · 20–3,000 characters</span></label>
+        <textarea id="story" name="story" minlength="20" maxlength="3000" rows="6" placeholder="Share only what feels right. Please don’t include names, contact details, case numbers, or exact addresses." required></textarea>
+        <div class="character-count"><span id="char-count">0</span> / 3,000</div>
+        <label for="improvement">What do you wish had been different? <span class="form-optional">Optional</span></label>
+        <textarea id="improvement" name="improvement" maxlength="1500" rows="3" placeholder="What would a better response or process have looked like?"></textarea>
+        <label class="consent"><input type="checkbox" id="consent" required><span>I understand this is a community archive, not an official complaint channel. I agree to share this account anonymously to help identify common themes. I have not included information that identifies me or another person.</span></label>
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        <button class="button button-dark submit-button" type="submit">Submit anonymously <span aria-hidden="true">→</span></button>
+        <p class="form-footnote"><span aria-hidden="true">◈</span> Your narrative is stored privately and is never displayed publicly. Public themes are shown only as aggregate counts.</p>
+      </form>
+    </div></section>
+
+    <section class="closing wrap"><div class="closing-mark" aria-hidden="true">✳</div><div><p class="eyebrow">A shared record</p><h2>Thank you for trusting us<br>with what happened.</h2></div><a class="button button-outline" href="#share">Share your experience <span aria-hidden="true">↑</span></a></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="wordmark" href="#home"><span class="mark" aria-hidden="true">PR</span> Public Record</a><p>An independent community archive. Not affiliated with any government agency.</p><a href="#why">About this project ↑</a></div></footer>
+</body>
+</html>
