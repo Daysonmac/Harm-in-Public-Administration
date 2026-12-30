@@ -54,6 +54,9 @@ textarea,select{width:100%;padding:.6rem;font:inherit;border:1px solid #8A97A3;b
 .count{font-size:.85rem;color:var(--muted);text-align:right}
 #msg{margin-top:1rem;font-weight:600;min-height:1.6rem}
 #msg.ok{color:var(--teal)}#msg.bad{color:var(--err)}
+.story{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1.25rem;margin:1rem 0;max-width:720px}
+.story .meta{color:var(--muted);font-size:.9rem;margin-bottom:.5rem}
+.story p{white-space:pre-wrap}
 footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
 @media(max-width:560px){.themes li{grid-template-columns:1fr;gap:.25rem}nav a{margin-left:.9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -62,7 +65,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Public Harm Record</a>
-  <nav><a href="#themes">What people report</a><a href="#share">Share your story</a></nav>
+  <nav><a href="#themes">What people report</a><a href="#stories">Stories</a><a href="#share">Share your story</a><a href="faq.html">FAQ</a></nav>
 </div></header>
 
 <main id="top">
@@ -78,11 +81,17 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
   <ul class="themes" id="themeList"><li>Loading&hellip;</li></ul>
 </div></section>
 
+<section id="stories"><div class="wrap">
+  <h2>Stories people chose to share</h2>
+  <p>These accounts were shared with permission and edited to remove anything that could identify the person who wrote them. Names, exact dates, and places are generalized. Stories appear in batches, not immediately, so timing can't identify anyone.</p>
+  <div id="storyFeed"><p class="hidden-note">Loading&hellip;</p></div>
+</div></section>
+
 <section id="how"><div class="wrap">
   <h2>How your story is handled</h2>
   <div class="points">
     <div><strong>No account, no name.</strong>The form asks for no name, email, or contact details. Please leave them out of your story too.</div>
-    <div><strong>Stories are not shown publicly.</strong>The public site shows only topic totals. Individual stories can't be read by visitors.</div>
+    <div><strong>Stories are private unless you say otherwise.</strong>By default only topic totals are public. If you opt in below, a moderator edits your story to remove identifying details before an anonymized version can appear.</div>
     <div><strong>You choose what to share.</strong>Only the topic and your account of what happened are required. Everything else is optional.</div>
   </div>
 </div></section>
@@ -126,7 +135,8 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
     <textarea id="change" name="desired_change" rows="3" maxlength="1500" placeholder="What would a better response or process have looked like?"></textarea>
 
     <label class="consent"><input type="checkbox" id="consent" required><span>I understand this is a community archive, not an official complaint channel. I agree to share this account anonymously to help identify common themes. I have not included information that identifies me or another person.</span></label>
-    <p class="hidden-note">Your story is stored privately and is never displayed publicly. Please leave out names and details that could identify you or someone else.</p>
+    <label class="consent"><input type="checkbox" id="publishConsent"><span>Optional: you may publish an anonymized, edited version of my story. A moderator will remove names, exact dates, places, and other identifying details first. Leave this unchecked and your story stays private, counted only in topic totals.</span></label>
+    <p class="hidden-note">Please leave out names and details that could identify you or someone else. After submitting, you'll get a removal code — save it if you might want your story deleted later.</p>
     <button class="btn" id="send" type="submit">Submit anonymously</button>
     <div id="msg" role="status" aria-live="polite" tabindex="-1"></div>
   </form>
@@ -134,7 +144,12 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
 </main>
 
 <footer><div class="wrap">
+  <p><a href="faq.html">What counts as harm, and frequently asked questions</a></p>
   <p>This site isn't monitored in real time. If you are in danger, call 911 or your local emergency number.</p>
+  <p><label for="removalCode">Remove my story:</label>
+  <input id="removalCode" type="text" placeholder="Removal code" autocomplete="off" style="padding:.45rem;border:1px solid #8A97A3;border-radius:4px">
+  <button class="btn" id="removeBtn" type="button">Delete my story</button></p>
+  <p id="removeMsg" role="status" aria-live="polite"></p>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -151,6 +166,73 @@ const LABELS = {
   process: 'Paperwork or process', financial: 'Money or costs',
   safety: 'Safety', other: 'Something else'
 };
+
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function makeRemovalCode() {
+  const words = ['river','cedar','harbor','meadow','stone','willow','summit','garden','lantern','prairie'];
+  const pick = () => words[crypto.getRandomValues(new Uint8Array(1))[0] % words.length];
+  const num = String(crypto.getRandomValues(new Uint16Array(1))[0] % 10000).padStart(4, '0');
+  return `${pick()}-${pick()}-${num}`;
+}
+
+async function loadStories() {
+  const feed = document.getElementById('storyFeed');
+  if (!db) { feed.textContent = 'Stories are unavailable right now.'; return; }
+  try {
+    const { data, error } = await db.from('public_stories')
+      .select('topics, service_area, public_narrative, public_desired_change, published_month')
+      .order('published_month', { ascending: false })
+      .limit(30);
+    if (error) throw error;
+    feed.replaceChildren();
+    if (!data.length) {
+      const p = document.createElement('p');
+      p.className = 'hidden-note';
+      p.textContent = 'No stories have been published yet. Yours could be the first — only with your permission, and only after editing for anonymity.';
+      feed.append(p);
+      return;
+    }
+    data.forEach(row => {
+      const article = document.createElement('article');
+      article.className = 'story';
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      const month = new Date(row.published_month + 'T00:00:00')
+        .toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      meta.textContent = row.topics.map(t => LABELS[t] || t).join(' · ') +
+        (row.service_area ? ` — ${row.service_area}` : '') + ` — ${month}`;
+      const body = document.createElement('p');
+      body.textContent = row.public_narrative;
+      article.append(meta, body);
+      if (row.public_desired_change) {
+        const change = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = 'What would have helped: ';
+        change.append(strong, document.createTextNode(row.public_desired_change));
+        article.append(change);
+      }
+      feed.append(article);
+    });
+  } catch (error) {
+    feed.textContent = 'Stories are unavailable right now.';
+  }
+}
+
+document.getElementById('removeBtn').addEventListener('click', async () => {
+  const code = document.getElementById('removalCode').value.trim().toLowerCase();
+  const out = document.getElementById('removeMsg');
+  if (!code || !db) { out.textContent = 'Enter your removal code first.'; return; }
+  const { data, error } = await db.rpc('remove_my_story', { code_hash: await sha256Hex(code) });
+  out.textContent = error
+    ? 'Something went wrong. Please try again.'
+    : data ? 'Your story has been deleted.' : 'No story matches that code.';
+  if (data) { loadThemes(); loadStories(); }
+});
 
 async function loadThemes() {
   const list = document.getElementById('themeList');
@@ -218,11 +300,14 @@ form.addEventListener('submit', async event => {
   send.disabled = true;
   say('Submitting your story…');
   try {
+    const removalCode = makeRemovalCode();
     const { error } = await db.from('experiences').insert({
       topics,
       service_area: document.getElementById('area').value || null,
       narrative: text,
-      desired_change: desiredChange || null
+      desired_change: desiredChange || null,
+      publish_consent: document.getElementById('publishConsent').checked,
+      removal_code_hash: await sha256Hex(removalCode)
     });
     if (error) {
       say(error.message?.includes('rate_limited')
@@ -232,7 +317,7 @@ form.addEventListener('submit', async event => {
     }
     form.reset();
     document.getElementById('n1').textContent = '0';
-    say('Thank you. Your story was saved anonymously.', 'ok');
+    say(`Thank you. Your story was saved anonymously. Your removal code is ${removalCode} — save it somewhere safe if you might want your story deleted later. It won't be shown again.`, 'ok');
     await loadThemes();
   } catch (error) {
     say('We couldn’t reach the server, so your story was not saved. Please check your connection and try again.', 'bad');
@@ -242,6 +327,7 @@ form.addEventListener('submit', async event => {
 });
 
 loadThemes();
+loadStories();
 </script>
 </body>
 </html>

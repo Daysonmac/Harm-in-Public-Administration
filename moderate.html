@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Moderation queue — Public Harm Record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101820;--muted:#4A5763;--paper:#F4F6F8;--card:#FFFFFF;--rule:#CBD3DA;--teal:#0E6E6E;--mark:#E3A72F;--err:#A3261B;--flag:#FCE8E6;--flag-ink:#7A1F16}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Public Sans",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1{font-family:"Newsreader",Georgia,serif;font-size:2rem;margin:.5rem 0}
+h2{font-family:"Newsreader",Georgia,serif;font-size:1.3rem;margin:0 0 .5rem}
+p{max-width:68ch}
+.btn{background:var(--teal);color:#fff;border:0;padding:.6rem 1.1rem;font:600 .95rem "Public Sans",sans-serif;border-radius:4px;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+.btn.danger{background:var(--err)}
+.btn:disabled{opacity:.55;cursor:wait}
+input[type=email],input[type=password],textarea{width:100%;padding:.6rem;font:inherit;border:1px solid #8A97A3;border-radius:4px;background:#fff}
+label{font-weight:600;display:block;margin:.9rem 0 .3rem}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1.25rem;margin:1.25rem 0}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:.75rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.original{background:#FAFBFC;border:1px solid var(--rule);border-radius:4px;padding:.9rem;white-space:pre-wrap;word-break:break-word}
+mark{background:var(--flag);color:var(--flag-ink);padding:0 .15em;border-radius:2px;outline:1px solid #E5B4AE}
+.flags{font-size:.88rem;color:var(--flag-ink);margin:.6rem 0 0;padding-left:1.1rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+#msg{font-weight:600;min-height:1.5rem}
+#msg.bad{color:var(--err)}#msg.ok{color:var(--teal)}
+.checklist{font-size:.92rem;background:#FFF8E6;border:1px solid #EBD9A0;border-radius:4px;padding:.8rem 1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Moderation queue</h1>
+  <p>Only stories whose submitters consented to publication appear here. Review every highlighted span, edit the public version so no one can be identified, then approve. The raw submission is never published — only your edited copy.</p>
+  <div class="checklist">
+    <strong>Before approving, check:</strong> names of people and employees removed or replaced with roles · exact dates generalized to month/year · small towns, schools, and offices generalized to region · case/claim/account numbers removed · rare details that could single someone out generalized · no contact details.
+  </div>
+
+  <div id="auth" class="card">
+    <h2>Moderator sign-in</h2>
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="username">
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password">
+    <div class="actions">
+      <button class="btn" id="signIn">Sign in</button>
+      <button class="btn secondary" id="signOut" hidden>Sign out</button>
+    </div>
+  </div>
+
+  <p id="msg" role="status" aria-live="polite"></p>
+  <div id="queue"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="screen.js"></script>
+<script>
+const db = window.supabase.createClient(
+  'https://zaactzharipygkkqbcul.supabase.co',
+  'sb_publishable_ia-xCvQpHwvpd7H_O-QsVw_3BMLWHjZ'
+);
+
+const msg = document.getElementById('msg');
+const queue = document.getElementById('queue');
+const LABELS = {
+  access: 'Getting access', treatment: 'How people were treated',
+  process: 'Paperwork or process', financial: 'Money or costs',
+  safety: 'Safety', other: 'Something else'
+};
+
+function say(text, kind = '') { msg.textContent = text; msg.className = kind; }
+
+function highlighted(text) {
+  const div = document.createElement('div');
+  div.className = 'original';
+  const flags = StoryScreen.screenText(text);
+  for (const seg of StoryScreen.segments(text, flags)) {
+    if (seg.flag) {
+      const mark = document.createElement('mark');
+      mark.textContent = seg.text;
+      mark.title = seg.flag.label;
+      div.append(mark);
+    } else {
+      div.append(document.createTextNode(seg.text));
+    }
+  }
+  return { div, flags };
+}
+
+function flagList(flags) {
+  const ul = document.createElement('ul');
+  ul.className = 'flags';
+  const counts = {};
+  flags.forEach(f => { counts[f.label] = (counts[f.label] || 0) + 1; });
+  Object.entries(counts).forEach(([label, n]) => {
+    const li = document.createElement('li');
+    li.textContent = `${label} × ${n}`;
+    ul.append(li);
+  });
+  if (!flags.length) {
+    const li = document.createElement('li');
+    li.textContent = 'No automatic flags — still read for contextual identifiers.';
+    ul.append(li);
+  }
+  return ul;
+}
+
+function storyCard(exp) {
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const meta = document.createElement('p');
+  meta.className = 'meta';
+  meta.textContent =
+    `${exp.topics.map(t => LABELS[t] || t).join(' · ')}` +
+    (exp.service_area ? ` — ${exp.service_area}` : '') +
+    ` — submitted ${new Date(exp.created_at).toLocaleDateString()}`;
+  card.append(meta);
+
+  const cols = document.createElement('div');
+  cols.className = 'cols';
+
+  const left = document.createElement('div');
+  const lh = document.createElement('h2'); lh.textContent = 'Original (private)';
+  const n = highlighted(exp.narrative);
+  left.append(lh, n.div, flagList(n.flags));
+  if (exp.desired_change) {
+    const dh = document.createElement('h2'); dh.textContent = 'Desired change (private)';
+    const d = highlighted(exp.desired_change);
+    left.append(dh, d.div, flagList(d.flags));
+  }
+
+  const right = document.createElement('div');
+  const rh = document.createElement('h2'); rh.textContent = 'Public version (edit to redact)';
+  const pubNarrative = document.createElement('textarea');
+  pubNarrative.rows = 10; pubNarrative.value = exp.narrative;
+  pubNarrative.setAttribute('aria-label', 'Redacted public narrative');
+  right.append(rh, pubNarrative);
+  let pubChange = null;
+  if (exp.desired_change) {
+    const ch = document.createElement('h2'); ch.textContent = 'Public desired change';
+    pubChange = document.createElement('textarea');
+    pubChange.rows = 4; pubChange.value = exp.desired_change;
+    pubChange.setAttribute('aria-label', 'Redacted public desired change');
+    right.append(ch, pubChange);
+  }
+
+  cols.append(left, right);
+  card.append(cols);
+
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+
+  const approve = document.createElement('button');
+  approve.className = 'btn'; approve.textContent = 'Approve redacted version';
+  approve.addEventListener('click', async () => {
+    const text = pubNarrative.value.trim();
+    if (text.length < 20) { say('Public version is too short.', 'bad'); return; }
+    const remaining = StoryScreen.screenText(text)
+      .filter(f => ['email', 'phone', 'ssn', 'url', 'case-number', 'address'].includes(f.kind));
+    if (remaining.length) {
+      const ok = confirm(
+        `The public version still contains ${remaining.length} likely identifier(s): ` +
+        remaining.map(f => `${f.label} "${f.text}"`).join(', ') +
+        '. Publish anyway?');
+      if (!ok) return;
+    }
+    approve.disabled = true;
+    const { error } = await db.rpc('approve_story', {
+      exp_id: exp.id,
+      redacted_narrative: text,
+      redacted_change: pubChange ? (pubChange.value.trim() || null) : null
+    });
+    if (error) { say('Approve failed: ' + error.message, 'bad'); approve.disabled = false; return; }
+    card.remove();
+    say('Story approved and published in redacted form.', 'ok');
+  });
+
+  const reject = document.createElement('button');
+  reject.className = 'btn danger'; reject.textContent = 'Reject (never publish)';
+  reject.addEventListener('click', async () => {
+    if (!confirm('Reject this story? It stays in private counts but will never be published.')) return;
+    const { error } = await db.from('experiences')
+      .update({ moderation_status: 'rejected', moderated_at: new Date().toISOString() })
+      .eq('id', exp.id);
+    if (error) { say('Reject failed: ' + error.message, 'bad'); return; }
+    card.remove(); say('Story rejected.', 'ok');
+  });
+
+  const hold = document.createElement('button');
+  hold.className = 'btn secondary'; hold.textContent = 'Hold for later';
+  hold.addEventListener('click', async () => {
+    const { error } = await db.from('experiences')
+      .update({ moderation_status: 'held', moderated_at: new Date().toISOString() })
+      .eq('id', exp.id);
+    if (error) { say('Hold failed: ' + error.message, 'bad'); return; }
+    card.remove(); say('Story held.', 'ok');
+  });
+
+  actions.append(approve, hold, reject);
+  card.append(actions);
+  return card;
+}
+
+async function loadQueue() {
+  queue.replaceChildren();
+  const { data, error } = await db.from('experiences')
+    .select('id, topics, service_area, narrative, desired_change, created_at')
+    .eq('publish_consent', true)
+    .eq('moderation_status', 'pending')
+    .order('created_at', { ascending: true })
+    .limit(50);
+  if (error) {
+    say('Could not load the queue. Are you signed in as a moderator? (' + error.message + ')', 'bad');
+    return;
+  }
+  if (!data.length) { say('Queue is empty — no consented stories waiting.', 'ok'); return; }
+  say(`${data.length} stor${data.length === 1 ? 'y' : 'ies'} waiting for review.`);
+  data.forEach(exp => queue.append(storyCard(exp)));
+}
+
+document.getElementById('signIn').addEventListener('click', async () => {
+  const { error } = await db.auth.signInWithPassword({
+    email: document.getElementById('email').value.trim(),
+    password: document.getElementById('password').value
+  });
+  if (error) { say('Sign-in failed: ' + error.message, 'bad'); return; }
+  document.getElementById('signOut').hidden = false;
+  say('Signed in.', 'ok');
+  loadQueue();
+});
+
+document.getElementById('signOut').addEventListener('click', async () => {
+  await db.auth.signOut();
+  queue.replaceChildren();
+  document.getElementById('signOut').hidden = true;
+  say('Signed out.');
+});
+
+db.auth.getSession().then(({ data }) => {
+  if (data.session) {
+    document.getElementById('signOut').hidden = false;
+    loadQueue();
+  }
+});
+</script>
+</body>
+</html>
