@@ -1,6 +1,6 @@
 # Public Record
 
-A small, anonymous community archive for sharing harmful experiences with government and public administration. The site stores submissions privately in Supabase and displays only counts for broad topics—never individual narratives.
+A small, anonymous community archive for sharing harmful experiences with government and public administration. The site stores submissions privately in Supabase and displays counts for broad topics. Individual stories are displayed only when the submitter opts in, after a moderator edits a redacted copy (see Moderated public feed). Raw narratives are never public.
 
 ## Run locally
 
@@ -30,3 +30,16 @@ The `experiences` table intentionally has no public `SELECT` policy. Anonymous v
 - `app.js` — validation, private submission, and aggregate theme loading.
 - `config.js` — public Supabase URL and anon-key configuration.
 - `supabase/schema.sql` — database schema, row-level security, and aggregate-only RPC.
+
+## Moderated public feed
+
+`supabase/moderation.sql` adds a consent-based, human-moderated public feed:
+
+1. Run `supabase/schema.sql`, then `supabase/moderation.sql` in the SQL Editor.
+2. Create moderator accounts in Supabase Auth (Authentication → Users), then add each moderator's user UUID to `public.moderators`. Use strong passwords and MFA.
+3. Submitters may opt in to publication (`publish_consent`). Without opt-in, a story is counted in topic totals only and never enters the moderation queue.
+4. Moderators sign in at `moderate.html`. `screen.js` highlights likely identifiers (emails, phones, SSNs, case numbers, dates, addresses, possible names) — it flags for human review and never redacts automatically. The moderator edits a public version and approves; `approve_story()` copies only the redacted text into `public_stories` and refuses stories without consent.
+5. The public site reads `public_stories` only: redacted text, topics, service area, and month/year. No link back to the raw submission is exposed to anonymous visitors.
+6. Each submitter gets a random removal code (only its SHA-256 hash is stored). Entering the code on the site deletes the raw submission and, by cascade, its public copy.
+
+Before enabling the feed with real submissions, confirm the project's IRB protocol covers publishing edited narratives, and decide who moderates and how quickly. Consider batching approvals (e.g. weekly) so publication timing cannot identify a submitter. An AI "suggest redaction" step can be added later in the moderation page; it should propose edits for human approval, never publish directly, and sending narratives to an external model API needs consent language and IRB review first.
