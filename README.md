@@ -43,3 +43,20 @@ The `experiences` table intentionally has no public `SELECT` policy. Anonymous v
 6. Each submitter gets a random removal code (only its SHA-256 hash is stored). Entering the code on the site deletes the raw submission and, by cascade, its public copy.
 
 Before enabling the feed with real submissions, confirm the project's IRB protocol covers publishing edited narratives, and decide who moderates and how quickly. Consider batching approvals (e.g. weekly) so publication timing cannot identify a submitter. An AI "suggest redaction" step can be added later in the moderation page; it should propose edits for human approval, never publish directly, and sending narratives to an external model API needs consent language and IRB review first.
+
+## Spam protection (Cloudflare Turnstile)
+
+The page ships with the CAPTCHA disabled (`TURNSTILE_SITE_KEY` placeholder in
+`index.html`); submissions then go directly to Supabase as before. To enable:
+
+1. Create a Turnstile widget in Cloudflare for the site's domain.
+2. Replace `YOUR_TURNSTILE_SITE_KEY` in `index.html` with the site key.
+3. In Supabase, add the secret key as the `TURNSTILE_SECRET_KEY` function
+   secret. Keep it out of GitHub.
+4. Deploy the function: `supabase functions deploy submit-experience --no-verify-jwt`
+   (source: `supabase/functions/submit-experience/index.ts`; it verifies the
+   Turnstile token, then inserts only the allowed fields, including
+   publication consent and the removal-code hash).
+5. Publish the page and send a test story.
+6. Run `supabase/captcha.sql` last. Until then, bots can bypass the CAPTCHA
+   by writing to the database directly.
