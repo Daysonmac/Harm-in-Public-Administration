@@ -113,10 +113,10 @@ footer{padding:2rem 0 calc(3rem + env(safe-area-inset-bottom));color:var(--muted
 
 <section id="share"><div class="wrap">
   <h2>Share your experience</h2>
-  <p>Take as long as you need. You can stop at any point by closing the page, and nothing is saved until you press the button.</p>
+  <p>Think about one experience with government, at any level, that went wrong for you and had a real effect on your life. Walk us through it below. Take as long as you need — you can stop at any point by closing the page, and nothing is saved until you press the button.</p>
   <form id="form" novalidate>
     <fieldset aria-describedby="topic-help">
-      <legend>What kind of harm did you experience?</legend>
+      <legend>What kind of experience was it?</legend>
       <p id="topic-help" class="field-help">Choose at least one topic.</p>
       <div class="chips">
         <label><input type="checkbox" name="topic" value="access"> Couldn’t access a service</label>
@@ -148,6 +148,72 @@ footer{padding:2rem 0 calc(3rem + env(safe-area-inset-bottom));color:var(--muted
 
     <label class="l" for="change">What do you wish had been different? <span class="field-help">Optional · up to 1,500 characters</span></label>
     <textarea id="change" name="desired_change" rows="3" maxlength="1500" placeholder="What would a better response or process have looked like?"></textarea>
+
+
+    <label class="l" for="govLevel">Which level of government was it? <span class="field-help">Optional</span></label>
+    <select id="govLevel"><option value="">Choose (optional)</option>
+      <option value="city_town">City or town</option><option value="county">County</option>
+      <option value="school_district">School district</option><option value="state">State</option>
+      <option value="federal">Federal</option><option value="multiple">More than one level</option>
+      <option value="not_sure">Not sure</option></select>
+
+    <label class="l" for="sourceType">Was it a specific person or office, or more a law or policy? <span class="field-help">Optional</span></label>
+    <select id="sourceType"><option value="">Choose (optional)</option>
+      <option value="person">A specific person</option><option value="office">An office or agency</option>
+      <option value="law_policy">A law or policy</option><option value="combination">A combination</option>
+      <option value="not_sure">Not sure</option></select>
+
+    <label class="l" for="channel">How did you deal with them? <span class="field-help">Optional</span></label>
+    <select id="channel"><option value="">Choose (optional)</option>
+      <option value="in_person">In person</option><option value="phone">By phone</option>
+      <option value="online">Online</option><option value="mail">By mail</option>
+      <option value="no_contact">I never reached anyone</option><option value="multiple">Several of these</option></select>
+
+    <label class="l" for="occurredWhen">When was this? <span class="field-help">Optional</span></label>
+    <select id="occurredWhen"><option value="">Choose (optional)</option>
+      <option value="ongoing">Still ongoing</option><option value="past_year">Within the past year</option>
+      <option value="1_3_years">1–3 years ago</option><option value="3_10_years">3–10 years ago</option>
+      <option value="over_10_years">More than 10 years ago</option></select>
+
+    <fieldset style="margin-top:1.25rem"><legend>How did it affect you? <span class="field-help">Optional · choose any that apply</span></legend>
+      <div class="chips">
+        <label><input type="checkbox" name="impact" value="money"> Money</label>
+        <label><input type="checkbox" name="impact" value="time"> Time</label>
+        <label><input type="checkbox" name="impact" value="health"> Health</label>
+        <label><input type="checkbox" name="impact" value="work_school"> Work or school</label>
+        <label><input type="checkbox" name="impact" value="family"> Family</label>
+        <label><input type="checkbox" name="impact" value="housing"> Housing</label>
+        <label><input type="checkbox" name="impact" value="freedom"> Freedom</label>
+        <label><input type="checkbox" name="impact" value="safety"> Sense of safety</label>
+        <label><input type="checkbox" name="impact" value="self"> How I felt about myself</label>
+      </div></fieldset>
+
+    <label class="l" for="severity">On a scale from 0 to 10, how much did it affect your life? <span class="field-help">Optional · 0 = barely affected my life, 10 = changed my life permanently</span></label>
+    <select id="severity"><option value="">Choose (optional)</option>
+      <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+      <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+
+    <label class="l" for="stillAffecting">Is it still affecting you? <span class="field-help">Optional</span></label>
+    <select id="stillAffecting"><option value="">Choose (optional)</option>
+      <option value="yes">Yes</option><option value="no">No</option></select>
+
+    <label class="l" for="ownWord">Researchers sometimes call experiences like this “harm.” Is that the word you'd use? <span class="field-help">Optional · if not, what word fits better? (one word or short phrase)</span></label>
+    <input id="ownWord" type="text" maxlength="60" style="width:100%;padding:.6rem;font:inherit;border:1px solid #8A97A3;border-radius:4px" placeholder="e.g. harm, unfair, a setback…">
+
+    <label class="l" for="responsibility">Who, if anyone, do you hold responsible? <span class="field-help">Optional</span></label>
+    <select id="responsibility"><option value="">Choose (optional)</option>
+      <option value="person">A person</option><option value="office">An office or agency</option>
+      <option value="policy">A policy</option><option value="system">“The system”</option>
+      <option value="outside_government">Someone outside government</option>
+      <option value="no_one">No one</option><option value="not_sure">Not sure</option></select>
+
+    <label class="l" for="appealed">Did you complain, appeal, or report it? <span class="field-help">Optional</span></label>
+    <select id="appealed"><option value="">Choose (optional)</option>
+      <option value="yes_helped">Yes, and it helped</option>
+      <option value="yes_no_change">Yes, but nothing changed</option>
+      <option value="yes_worse">Yes, and it made things worse</option>
+      <option value="no">No</option>
+      <option value="no_way_to_appeal">There was no way to appeal</option></select>
 
     <label class="consent"><input type="checkbox" id="consent" required><span>I understand this is a community archive, not an official complaint channel. I agree to share this account anonymously to help identify common themes. I have not included information that identifies me or another person.</span></label>
     <label class="consent"><input type="checkbox" id="publishConsent"><span>Optional: you may publish an anonymized, edited version of my story. A moderator will remove names, exact dates, places, and other identifying details first. Leave this unchecked and your story stays private, counted only in topic totals.</span></label>
@@ -339,8 +405,19 @@ form.addEventListener('submit', async event => {
       narrative: text,
       desired_change: desiredChange || null,
       publish_consent: document.getElementById('publishConsent').checked,
-      removal_code_hash: await sha256Hex(removalCode)
+      removal_code_hash: await sha256Hex(removalCode),
+      gov_level: document.getElementById('govLevel').value || null,
+      source_type: document.getElementById('sourceType').value || null,
+      interaction_channel: document.getElementById('channel').value || null,
+      occurred_when: document.getElementById('occurredWhen').value || null,
+      impact_areas: [...document.querySelectorAll('input[name=impact]:checked')].map(i => i.value),
+      severity: document.getElementById('severity').value === '' ? null : Number(document.getElementById('severity').value),
+      still_affecting: document.getElementById('stillAffecting').value === '' ? null : document.getElementById('stillAffecting').value === 'yes',
+      own_word: document.getElementById('ownWord').value.trim() || null,
+      responsibility: document.getElementById('responsibility').value || null,
+      appealed: document.getElementById('appealed').value || null
     };
+    if (!payload.impact_areas.length) payload.impact_areas = null;
     let error = null;
     if (captchaEnabled) {
       if (!captchaToken) {
