@@ -60,3 +60,12 @@ The page ships with the CAPTCHA disabled (`TURNSTILE_SITE_KEY` placeholder in
 5. Publish the page and send a test story.
 6. Run `supabase/captcha.sql` last. Until then, bots can bypass the CAPTCHA
    by writing to the database directly.
+
+## Study-modeled fields
+
+The form's optional structured questions mirror the Do No Harm interview
+protocol (revised Dec 1, 2026): level of government, person/office vs.
+law/policy, interaction channel, timing, impact areas, 0–10 severity,
+still-affecting, the participant's own word for the experience,
+responsibility attribution, and appeal experience. Run
+`supabase/study_fields.sql` BEFORE publishing the updated form.

@@ -11,7 +11,8 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return reply(405, { error: 'method' });
   try {
-    const { token, topics, service_area, narrative, desired_change, publish_consent, removal_code_hash } = await req.json();
+    const body = await req.json();
+    const { token, topics, service_area, narrative, desired_change, publish_consent, removal_code_hash } = body;
 
     const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
@@ -36,6 +37,17 @@ Deno.serve(async (req) => {
         typeof removal_code_hash === 'string' && /^[0-9a-f]{64}$/.test(removal_code_hash)
           ? removal_code_hash
           : null,
+      // Optional study-modeled fields; DB check constraints validate values.
+      gov_level: body.gov_level ?? null,
+      source_type: body.source_type ?? null,
+      interaction_channel: body.interaction_channel ?? null,
+      occurred_when: body.occurred_when ?? null,
+      impact_areas: Array.isArray(body.impact_areas) ? body.impact_areas : null,
+      severity: Number.isInteger(body.severity) ? body.severity : null,
+      still_affecting: typeof body.still_affecting === 'boolean' ? body.still_affecting : null,
+      own_word: typeof body.own_word === 'string' ? body.own_word.slice(0, 60) : null,
+      responsibility: body.responsibility ?? null,
+      appealed: body.appealed ?? null,
     });
     if (error) {
       return reply(error.message.includes('rate_limited') ? 429 : 400, { error: 'not_saved' });
